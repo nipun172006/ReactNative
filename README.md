@@ -1,12 +1,7 @@
-# CampusStore
+# ReactNative
 
-CampusStore is a React Native app for browsing stationery, snacks, study gear and other campus essentials.
+This repository contains the projects and assignments completed during the React Native course.
 
-## Run locally
+## Projects
 
-```bash
-npm install
-npx expo start
-```
-
-Open the app using Expo Go or the iOS/Android simulator.
+- [CampusStore](./CampusStore)
