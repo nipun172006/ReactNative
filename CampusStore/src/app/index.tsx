@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import {
+  Alert,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -7,7 +10,16 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import CategoryCard from '@/components/CategoryCard';
+import { categories, Category } from '@/data/categories';
+
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleCategoryPress = (category: Category) => {
+    Alert.alert(category.name, `You selected ${category.name}.`);
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView
@@ -46,8 +58,24 @@ export default function HomeScreen() {
               placeholder="Search notebooks, snacks, bottles..."
               placeholderTextColor="#7A8090"
               accessibilityLabel="Search campus essentials"
+              value={searchQuery}
+              onChangeText={setSearchQuery}
             />
+            {searchQuery.length > 0 && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Clear search"
+                onPress={() => setSearchQuery('')}
+              >
+                <Text style={styles.clearText}>Clear</Text>
+              </Pressable>
+            )}
           </View>
+          {searchQuery.trim().length > 0 && (
+            <Text style={styles.searchPreview}>
+              Searching for: {searchQuery.trim()}
+            </Text>
+          )}
         </View>
 
         <View style={styles.categorySection}>
@@ -56,6 +84,15 @@ export default function HomeScreen() {
             Explore stationery, snacks, study gear, bottles and room
             essentials—all in one place for campus life.
           </Text>
+          <View style={styles.categoryGrid}>
+            {categories.map((category) => (
+              <CategoryCard
+                key={category.id}
+                category={category}
+                onPress={handleCategoryPress}
+              />
+            ))}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -169,6 +206,17 @@ const styles = StyleSheet.create({
     fontSize: 15,
     paddingVertical: 0,
   },
+  clearText: {
+    color: '#354386',
+    fontSize: 13,
+    fontWeight: '700',
+    paddingLeft: 8,
+  },
+  searchPreview: {
+    color: '#656C80',
+    fontSize: 13,
+    marginTop: 10,
+  },
   categorySection: {
     marginHorizontal: 20,
     marginTop: 32,
@@ -188,5 +236,11 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 23,
     marginTop: 10,
+  },
+  categoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    marginTop: 20,
   },
 });
