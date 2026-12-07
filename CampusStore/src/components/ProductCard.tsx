@@ -1,6 +1,8 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Product } from '@/data/products';
+import { images } from '@/data/images';
+import { colors, systemFont } from '@/theme';
 
 type ProductCardProps = {
   product: Product;
@@ -10,11 +12,13 @@ type ProductCardProps = {
 export default function ProductCard({ product, onAdd }: ProductCardProps) {
   return (
     <View style={styles.card}>
-      <Image
-        source={{ uri: product.image }}
-        style={styles.image}
-        accessibilityLabel={product.name}
-      />
+      <View style={styles.photo}>
+        <Image
+          source={images[product.image]}
+          style={styles.image}
+          accessibilityLabel={product.name}
+        />
+      </View>
 
       <View style={styles.details}>
         <Text numberOfLines={2} style={styles.name}>
@@ -43,30 +47,33 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E3E7F2',
+    flex: 1,
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 16,
+    borderRadius: 19,
     marginBottom: 14,
     overflow: 'hidden',
   },
-  image: {
-    width: '100%',
-    height: 150,
-    backgroundColor: '#E8EBF4',
+  photo: {
+    aspectRatio: 1.04,
+    backgroundColor: colors.border,
   },
+  image: { width: '100%', height: '100%' },
   details: {
-    padding: 14,
+    padding: 11,
   },
   name: {
-    minHeight: 42,
-    color: '#20253A',
-    fontSize: 16,
+    fontFamily: systemFont,
+    minHeight: 40,
+    color: colors.text,
+    fontSize: 15,
     fontWeight: '700',
-    lineHeight: 21,
+    lineHeight: 20,
   },
   quantity: {
-    color: '#7A8090',
+    fontFamily: systemFont,
+    color: colors.muted,
     fontSize: 13,
     marginTop: 5,
   },
@@ -74,24 +81,29 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 14,
+    flexWrap: 'wrap',
+    gap: 4,
+    marginTop: 9,
   },
   price: {
-    color: '#273469',
+    fontFamily: systemFont,
+    color: colors.text,
     fontSize: 18,
     fontWeight: '800',
   },
   addButton: {
-    backgroundColor: '#FFCF56',
-    borderRadius: 9,
-    paddingHorizontal: 16,
-    paddingVertical: 9,
+    backgroundColor: colors.accent,
+    borderRadius: 22,
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 12,
   },
   pressed: {
     opacity: 0.7,
   },
   addText: {
-    color: '#273469',
+    fontFamily: systemFont,
+    color: colors.darkText,
     fontSize: 12,
     fontWeight: '800',
   },

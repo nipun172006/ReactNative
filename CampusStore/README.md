@@ -1,8 +1,16 @@
 # CampusStore
 
 CampusStore is a React Native app for browsing useful items at Scaler School
-of Technology. Students can search from the Home screen, explore categories
-and view the products available in each category.
+of Technology. The Home screen previews search terms, and both tabs let
+students open a category and browse its products.
+
+## Screenshots
+
+Captured on an iPhone in Expo Go.
+
+| Home | Stationery |
+| --- | --- |
+| <img src="screenshots/home.webp" alt="CampusStore home on iPhone" width="280"> | <img src="screenshots/stationery.webp" alt="Stationery product grid on iPhone" width="280"> |
 
 ## Run locally
 
@@ -15,19 +23,20 @@ Open the app using Expo Go or an iOS/Android simulator.
 
 ## Navigation
 
-The app opens on the Home tab. Tapping a category opens a dynamic category
-screen. The same screen is reused for every category using its ID. The Explore
-tab gives a simple overview of all available categories.
+The app opens on the Home tab. Tapping a category on either tab opens the
+category screen. The same screen is reused for every category using its ID.
 
 ```text
-Home tab -> Category card -> Category products -> Back
-Explore tab
+Home or Explore -> Category products -> Back
 ```
 
 ## Project structure
 
 ```text
+assets/          Bundled catalog images
+screenshots/     iPhone captures
 src/
+  theme.ts
   app/
     _layout.tsx
     (tabs)/
@@ -38,10 +47,12 @@ src/
       [id].tsx
   components/
     AppTabs.tsx
+    AppTabs.web.tsx
     CategoryCard.tsx
     ProductCard.tsx
   data/
     categories.ts
+    images.ts
     products.ts
 ```
 

@@ -14,8 +14,7 @@ export const products: Product[] = [
     name: 'A5 Ruled Notebook',
     price: 89,
     quantity: '200 pages',
-    image:
-      'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=80',
+    image: 'notebook',
   },
   {
     id: 'pen-pack',
@@ -23,8 +22,7 @@ export const products: Product[] = [
     name: 'Blue Gel Pen Pack',
     price: 60,
     quantity: 'Pack of 5',
-    image:
-      'https://images.unsplash.com/photo-1585336261022-680e295ce3fe?auto=format&fit=crop&w=600&q=80',
+    image: 'pen-pack',
   },
   {
     id: 'energy-bar',
@@ -32,8 +30,7 @@ export const products: Product[] = [
     name: 'Chocolate Energy Bar',
     price: 45,
     quantity: '40 g',
-    image:
-      'https://images.unsplash.com/photo-1575377427642-087cf684f29d?auto=format&fit=crop&w=600&q=80',
+    image: 'energy-bar',
   },
   {
     id: 'trail-mix',
@@ -41,8 +38,7 @@ export const products: Product[] = [
     name: 'Roasted Trail Mix',
     price: 75,
     quantity: '100 g',
-    image:
-      'https://images.unsplash.com/photo-1599599810694-b5b37304c041?auto=format&fit=crop&w=600&q=80',
+    image: 'trail-mix',
   },
   {
     id: 'laptop-stand',
@@ -50,8 +46,7 @@ export const products: Product[] = [
     name: 'Foldable Laptop Stand',
     price: 599,
     quantity: '1 piece',
-    image:
-      'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=600&q=80',
+    image: 'laptop-stand',
   },
   {
     id: 'desk-lamp',
@@ -59,8 +54,7 @@ export const products: Product[] = [
     name: 'USB Study Lamp',
     price: 349,
     quantity: '1 piece',
-    image:
-      'https://images.unsplash.com/photo-1534281309193-8b5e6d6a11e3?auto=format&fit=crop&w=600&q=80',
+    image: 'desk-lamp',
   },
   {
     id: 'steel-bottle',
@@ -68,8 +62,7 @@ export const products: Product[] = [
     name: 'Stainless Steel Bottle',
     price: 399,
     quantity: '750 ml',
-    image:
-      'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80',
+    image: 'steel-bottle',
   },
   {
     id: 'sipper',
@@ -77,7 +70,6 @@ export const products: Product[] = [
     name: 'Campus Sports Sipper',
     price: 249,
     quantity: '600 ml',
-    image:
-      'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=600&q=80',
+    image: 'sipper',
   },
 ];

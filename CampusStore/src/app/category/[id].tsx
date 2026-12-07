@@ -1,10 +1,12 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
+import { Link, Stack, useLocalSearchParams } from 'expo-router';
+import { Alert, FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
 import { categories } from '@/data/categories';
+import { images } from '@/data/images';
 import { Product, products } from '@/data/products';
+import { colors, contentWidth, systemFont } from '@/theme';
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -21,7 +23,7 @@ export default function CategoryScreen() {
   };
 
   return (
-    <SafeAreaView edges={['bottom']} style={styles.safeArea}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={styles.safeArea}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
 
       {category ? (
@@ -29,10 +31,7 @@ export default function CategoryScreen() {
           data={categoryProducts}
           renderItem={({ item }) => (
             <View style={styles.productColumn}>
-              <ProductCard
-                product={item}
-                onAdd={handleAdd}
-              />
+              <ProductCard product={item} onAdd={handleAdd} />
             </View>
           )}
           keyExtractor={(item) => item.id}
@@ -41,11 +40,13 @@ export default function CategoryScreen() {
           contentContainerStyle={styles.listContent}
           ListHeaderComponent={
             <View style={styles.headingBox}>
-              <Text style={styles.eyebrow}>CAMPUSSTORE CATEGORY</Text>
-              <Text style={styles.title}>{category.name}</Text>
-              <Text style={styles.description}>
-                {categoryProducts.length} products available for campus life.
-              </Text>
+              <View style={styles.headingCopy}>
+                <Text style={styles.title}>{category.name}</Text>
+                <Text style={styles.description}>
+                  {categoryProducts.length} {categoryProducts.length === 1 ? 'item' : 'items'}
+                </Text>
+              </View>
+              <Image source={images[category.image]} style={styles.categoryImage} accessible={false} />
             </View>
           }
           ListEmptyComponent={
@@ -61,8 +62,13 @@ export default function CategoryScreen() {
         <View style={styles.messageBox}>
           <Text style={styles.notFoundTitle}>Category not found</Text>
           <Text style={styles.description}>
-            This category does not exist. Go back and choose one from Home.
+            Choose a category from the CampusStore home screen.
           </Text>
+          <Link href="/" asChild>
+            <Pressable style={styles.homeButton}>
+              <Text style={styles.homeButtonText}>Go to Home</Text>
+            </Pressable>
+          </Link>
         </View>
       )}
     </SafeAreaView>
@@ -72,19 +78,30 @@ export default function CategoryScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F5F7FC',
+    backgroundColor: colors.background,
   },
   listContent: {
-    padding: 20,
+    width: '100%',
+    maxWidth: contentWidth,
+    alignSelf: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 12,
     paddingBottom: 32,
   },
   headingBox: {
-    padding: 20,
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E3E7F2',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    padding: 14,
+    paddingLeft: 17,
+    marginBottom: 18,
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 18,
+    borderRadius: 22,
   },
+  headingCopy: { flex: 1 },
+  categoryImage: { width: 82, height: 82, borderRadius: 14, backgroundColor: colors.border },
   productRow: {
     justifyContent: 'space-between',
   },
@@ -92,53 +109,64 @@ const styles = StyleSheet.create({
     width: '48%',
   },
   messageBox: {
-    margin: 20,
+    width: '90%',
+    maxWidth: contentWidth - 40,
+    alignSelf: 'center',
+    marginTop: 16,
     padding: 22,
-    backgroundColor: '#FFF4F1',
-    borderColor: '#F1C9C0',
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
     borderWidth: 1,
     borderRadius: 18,
   },
-  eyebrow: {
-    color: '#354386',
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 1,
-  },
   title: {
-    color: '#20253A',
-    fontSize: 27,
-    fontWeight: '800',
-    marginTop: 8,
+    fontFamily: systemFont,
+    color: colors.text,
+    fontSize: 28,
+    fontWeight: '700',
+    letterSpacing: -0.9,
   },
   notFoundTitle: {
-    color: '#9B3427',
+    fontFamily: systemFont,
+    color: colors.text,
     fontSize: 27,
     fontWeight: '800',
   },
   description: {
-    color: '#656C80',
+    fontFamily: systemFont,
+    color: colors.muted,
     fontSize: 15,
     lineHeight: 23,
-    marginTop: 10,
+    marginTop: 5,
   },
+  homeButton: {
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    minHeight: 44,
+    marginTop: 15,
+    paddingHorizontal: 14,
+    borderRadius: 22,
+    backgroundColor: colors.accent,
+  },
+  homeButtonText: { fontFamily: systemFont, color: colors.darkText, fontWeight: '600' },
   emptyText: {
-    color: '#656C80',
+    fontFamily: systemFont,
+    color: colors.muted,
     fontSize: 15,
     lineHeight: 23,
     textAlign: 'center',
     marginTop: 6,
   },
   emptyBox: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E3E7F2',
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
     borderWidth: 1,
     borderRadius: 16,
-    marginTop: 18,
     padding: 24,
   },
   emptyTitle: {
-    color: '#20253A',
+    fontFamily: systemFont,
+    color: colors.text,
     fontSize: 19,
     fontWeight: '800',
     textAlign: 'center',

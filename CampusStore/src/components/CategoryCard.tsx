@@ -1,6 +1,8 @@
-import { Image, Pressable, StyleSheet, Text } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Category } from '@/data/categories';
+import { images } from '@/data/images';
+import { colors, systemFont } from '@/theme';
 
 type CategoryCardProps = {
   category: Category;
@@ -18,12 +20,17 @@ export default function CategoryCard({
       onPress={() => onPress(category)}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
-      <Image
-        source={{ uri: category.image }}
-        style={styles.image}
-        accessibilityLabel={category.name}
-      />
-      <Text style={styles.name}>{category.name}</Text>
+      <View style={styles.photo}>
+        <Image
+          source={images[category.image]}
+          style={styles.image}
+          accessible={false}
+        />
+      </View>
+      <View style={styles.caption}>
+        <Text style={styles.name}>{category.name}</Text>
+        <Text accessible={false} style={styles.arrow}>↗</Text>
+      </View>
     </Pressable>
   );
 }
@@ -31,25 +38,34 @@ export default function CategoryCard({
 const styles = StyleSheet.create({
   card: {
     width: '48%',
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E3E7F2',
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 16,
-    marginBottom: 14,
+    borderRadius: 18,
     overflow: 'hidden',
   },
   pressed: {
     opacity: 0.75,
   },
-  image: {
-    width: '100%',
-    height: 110,
-    backgroundColor: '#E8EBF4',
+  photo: {
+    aspectRatio: 1.35,
+    backgroundColor: colors.border,
+  },
+  image: { width: '100%', height: '100%' },
+  caption: {
+    minHeight: 50,
+    paddingHorizontal: 11,
+    paddingVertical: 9,
+    gap: 5,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   name: {
-    color: '#20253A',
-    fontSize: 15,
-    fontWeight: '700',
-    padding: 12,
+    fontFamily: systemFont,
+    flex: 1,
+    color: colors.text,
+    fontSize: 14,
+    fontWeight: '600',
   },
+  arrow: { color: colors.accent, fontSize: 15 },
 });

@@ -1,6 +1,7 @@
-import { useState } from 'react';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import {
+  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -12,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CategoryCard from '@/components/CategoryCard';
 import { categories, Category } from '@/data/categories';
+import { colors, contentWidth, systemFont } from '@/theme';
 
 export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -25,68 +27,75 @@ export default function HomeScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        <View style={styles.header}>
-          <View style={styles.headerRow}>
-            <View style={styles.brandContent}>
-              <Text style={styles.brandName}>CAMPUSSTORE</Text>
-              <Text style={styles.tagline}>Ready for your next class?</Text>
-            </View>
-
-            <View style={styles.bagIcon}>
-              <Text style={styles.bagEmoji}>🎒</Text>
-            </View>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <View style={styles.brand}>
+          <View style={styles.brandIcon}>
+            <View style={styles.bagHandle} />
+            <View style={styles.bag} />
           </View>
-
-          <View style={styles.locationRow}>
-            <Text style={styles.locationIcon}>📍</Text>
-            <View style={styles.locationContent}>
-              <Text style={styles.locationLabel}>YOUR CAMPUS</Text>
-              <Text style={styles.locationText}>
-                Scaler School of Technology, Bengaluru
-              </Text>
-            </View>
+          <View style={styles.brandCopy}>
+            <Text style={styles.brandName}>CampusStore</Text>
+            <Text style={styles.campus}>Scaler School of Technology, Bengaluru</Text>
           </View>
         </View>
 
-        <View style={styles.searchSection}>
-          <Text style={styles.searchLabel}>Find what you need</Text>
-          <View style={styles.searchBox}>
-            <Text style={styles.searchIcon}>🔍</Text>
-            <TextInput
-              style={styles.searchInput}
-              placeholder="Search notebooks, snacks, bottles..."
-              placeholderTextColor="#7A8090"
-              accessibilityLabel="Search campus essentials"
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-            />
-            {searchQuery.length > 0 && (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Clear search"
-                onPress={() => setSearchQuery('')}
-              >
-                <Text style={styles.clearText}>Clear</Text>
-              </Pressable>
-            )}
-          </View>
-          {searchQuery.trim().length > 0 && (
-            <Text style={styles.searchPreview}>
-              Searching for: {searchQuery.trim()}
+        <View style={styles.hero}>
+          <Image
+            accessible={false}
+            source={require('../../../assets/campus-hero.jpg')}
+            style={styles.heroImage}
+          />
+          <View style={styles.heroShade} />
+          <View style={styles.heroCopy}>
+            <Text accessibilityRole="header" style={styles.heroTitle}>
+              Ready for{'\n'}your next{'\n'}
+              <Text style={styles.highlight}>class?</Text>
             </Text>
+            <Text style={styles.heroDescription}>Everyday campus essentials.</Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.navigate('/explore')}
+              style={({ pressed }) => [styles.heroButton, pressed && styles.pressed]}
+            >
+              <Text style={styles.heroButtonText}>Browse the store  ↗</Text>
+            </Pressable>
+          </View>
+        </View>
+
+        <View style={styles.searchBox}>
+          <View style={styles.searchIcon}>
+            <View style={styles.lens} />
+            <View style={styles.lensHandle} />
+          </View>
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search campus essentials"
+            placeholderTextColor={colors.muted}
+            selectionColor={colors.accent}
+            accessibilityLabel="Search campus essentials"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+          {searchQuery.length > 0 && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+              onPress={() => setSearchQuery('')}
+              style={styles.clearButton}
+            >
+              <Text style={styles.clearText}>Clear</Text>
+            </Pressable>
           )}
         </View>
+        {searchQuery.trim().length > 0 && (
+          <Text style={styles.searchPreview}>Searching for: {searchQuery.trim()}</Text>
+        )}
 
         <View style={styles.categorySection}>
-          <Text style={styles.sectionTitle}>Shop by Category</Text>
+          <Text accessibilityRole="header" style={styles.sectionTitle}>Shop by Category</Text>
           <Text style={styles.sectionDescription}>
-            Explore stationery, snacks, study gear, bottles and room
-            essentials—all in one place for campus life.
+            From lecture notes to late-night snacks.
           </Text>
           <View style={styles.categoryGrid}>
             {categories.map((category) => (
@@ -104,147 +113,104 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#F5F7FC',
+  screen: { flex: 1, backgroundColor: colors.background },
+  content: {
+    width: '100%',
+    maxWidth: contentWidth,
+    alignSelf: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 18,
+    paddingBottom: 28,
   },
-  scrollContent: {
-    flexGrow: 1,
-    paddingBottom: 32,
-  },
-  header: {
-    backgroundColor: '#273469',
-    marginHorizontal: 16,
-    marginTop: 12,
-    padding: 20,
-    borderRadius: 22,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  brandContent: {
-    flex: 1,
-    paddingRight: 12,
-  },
-  brandName: {
-    color: '#FFCF56',
-    fontSize: 14,
-    fontWeight: '800',
-    letterSpacing: 1.4,
-  },
-  tagline: {
-    color: '#FFFFFF',
-    fontSize: 25,
-    fontWeight: '700',
-    lineHeight: 32,
-    marginTop: 6,
-  },
-  bagIcon: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: '#FFFFFF',
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 11, marginBottom: 22 },
+  brandIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  bagEmoji: {
-    fontSize: 27,
+  bagHandle: {
+    width: 9, height: 7, borderWidth: 2, borderColor: colors.darkText,
+    borderTopLeftRadius: 5, borderTopRightRadius: 5, marginBottom: -2,
   },
-  locationRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#354386',
-    borderRadius: 14,
-    marginTop: 20,
+  bag: { width: 18, height: 14, borderRadius: 4, backgroundColor: colors.darkText },
+  brandCopy: { flex: 1 },
+  brandName: { fontFamily: systemFont, color: colors.text, fontSize: 20, fontWeight: '700', letterSpacing: -0.45 },
+  campus: { fontFamily: systemFont, color: colors.muted, fontSize: 12, marginTop: 3 },
+  hero: {
+    minHeight: 260,
+    backgroundColor: '#1A2415',
+    borderColor: '#36442E',
+    borderWidth: 1,
+    borderRadius: 26,
+    overflow: 'hidden',
+    justifyContent: 'center',
+  },
+  heroImage: { position: 'absolute', width: '100%', height: '100%', right: 0, top: 0 },
+  heroShade: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: 'rgba(10, 14, 9, 0.19)',
+  },
+  heroCopy: { alignItems: 'flex-start', padding: 20 },
+  heroTitle: {
+    fontFamily: systemFont,
+    color: colors.text,
+    fontSize: 38,
+    lineHeight: 40,
+    fontWeight: '700',
+    letterSpacing: -1.5,
+  },
+  highlight: { color: colors.accent },
+  heroDescription: {
+    fontFamily: systemFont,
+    color: '#DEE5D9',
+    fontSize: 13,
+    lineHeight: 18,
+    marginTop: 10,
+    maxWidth: 168,
+  },
+  heroButton: {
+    backgroundColor: colors.accent,
+    borderRadius: 24,
     paddingHorizontal: 14,
-    paddingVertical: 12,
+    minHeight: 44,
+    justifyContent: 'center',
+    marginTop: 16,
   },
-  locationIcon: {
-    fontSize: 20,
-    marginRight: 10,
-  },
-  locationContent: {
-    flex: 1,
-  },
-  locationLabel: {
-    color: '#BEC7EF',
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 0.8,
-  },
-  locationText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '600',
-    marginTop: 3,
-  },
-  searchSection: {
-    paddingHorizontal: 20,
-    paddingTop: 28,
-  },
-  searchLabel: {
-    color: '#20253A',
-    fontSize: 15,
-    fontWeight: '600',
-    marginBottom: 10,
-  },
+  heroButtonText: { fontFamily: systemFont, color: colors.darkText, fontSize: 13, fontWeight: '600' },
+  pressed: { opacity: 0.78 },
   searchBox: {
-    height: 54,
+    minHeight: 52,
+    marginTop: 18,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderColor: '#DDE2F0',
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 14,
-    paddingHorizontal: 15,
+    borderRadius: 16,
+    paddingHorizontal: 14,
+    gap: 10,
   },
-  searchIcon: {
-    fontSize: 18,
-    marginRight: 10,
+  searchIcon: { width: 19, height: 19 },
+  lens: { width: 14, height: 14, borderRadius: 7, borderColor: colors.muted, borderWidth: 1.5 },
+  lensHandle: {
+    position: 'absolute', left: 11, top: 12, width: 7, height: 1.5,
+    backgroundColor: colors.muted, transform: [{ rotate: '45deg' }],
   },
-  searchInput: {
-    flex: 1,
-    color: '#20253A',
-    fontSize: 15,
-    paddingVertical: 0,
-  },
-  clearText: {
-    color: '#354386',
-    fontSize: 13,
-    fontWeight: '700',
-    paddingLeft: 8,
-  },
-  searchPreview: {
-    color: '#656C80',
-    fontSize: 13,
-    marginTop: 10,
-  },
-  categorySection: {
-    marginHorizontal: 20,
-    marginTop: 32,
-    padding: 20,
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E3E7F2',
-    borderWidth: 1,
-    borderRadius: 18,
-  },
-  sectionTitle: {
-    color: '#20253A',
-    fontSize: 23,
-    fontWeight: '700',
-  },
-  sectionDescription: {
-    color: '#656C80',
-    fontSize: 15,
-    lineHeight: 23,
-    marginTop: 10,
-  },
+  searchInput: { fontFamily: systemFont, flex: 1, color: colors.text, fontSize: 15, minHeight: 48 },
+  clearButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 },
+  clearText: { fontFamily: systemFont, color: colors.accent, fontSize: 13, fontWeight: '600' },
+  searchPreview: { fontFamily: systemFont, color: colors.muted, fontSize: 13, marginTop: 9 },
+  categorySection: { marginTop: 27 },
+  sectionTitle: { fontFamily: systemFont, color: colors.text, fontSize: 25, fontWeight: '700', letterSpacing: -0.65 },
+  sectionDescription: { fontFamily: systemFont, color: colors.muted, fontSize: 14, marginTop: 5 },
   categoryGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    marginTop: 20,
+    rowGap: 12,
+    marginTop: 15,
   },
 });
