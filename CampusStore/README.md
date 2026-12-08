@@ -153,10 +153,6 @@ links are temporary images. Expo continues to use its bundled catalogue.
 | Count with a left join | Three products in each stocked category and zero in Campus Merch |
 | Update and verify the notebook image | Exactly one row changed to `notebook.jpg` |
 
-[Manual insert screenshot](screenshots/assignment-7-manual-insert.jpg) ·
-[Product count screenshot](screenshots/assignment-7-counts.jpg) ·
-[36-second catalogue demo](database/assignment-7-demo.mp4)
-
 ## Test scenarios
 
 1. Type in Home search and check the search preview and Clear button.
