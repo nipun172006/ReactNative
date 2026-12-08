@@ -17,7 +17,9 @@ yarn-debug.*
 yarn-error.*
 
 # Local environment files
-.env*.local
+.env
+.env.*
+!.env.example
 
 # macOS and TypeScript
 .DS_Store
