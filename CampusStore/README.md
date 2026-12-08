@@ -122,6 +122,41 @@ ROLLBACK;
 [Foreign-key screenshot](screenshots/assignment-6-foreign-key.jpg) ·
 [36-second database demo](database/assignment-6-demo.mp4)
 
+## Assignment 7 · Campus catalogue
+
+The Supabase catalogue keeps the original five categories and eight products
+from Expo and adds seven products. Campus Merch is an extra category with no
+products so the count query can show a zero.
+
+1. In Supabase Table Editor, insert one `category` row named **Stationery**.
+   Use the Stationery image URL in [seed.sql](database/seed.sql) and leave
+   `id` and `created_at` to their defaults. This is the manual insert.
+2. Run [seed.sql](database/seed.sql) in SQL Editor. It skips the existing
+   Stationery row and matches product rows to category names to get their
+   generated IDs. It also skips products already present in the same category
+   under the same name. On a fresh database, the seed can run by itself.
+3. Run the sections of [queries.sql](database/queries.sql) one at a time.
+   The last section replaces the notebook's temporary image and selects the
+   same row to verify the change.
+
+The JPEG links point to the existing project artwork. The `placehold.co` PNG
+links are temporary images. Expo continues to use its bundled catalogue.
+
+| Query | Result in Supabase |
+| --- | --- |
+| List categories and products | 6 categories and 15 distinct products |
+| Filter to Stationery | A5 Ruled Notebook, Blue Gel Pen Pack and Sticky Note Set |
+| Search with `ILIKE '%nOtE%'` | A5 Ruled Notebook and Sticky Note Set |
+| Prices under ₹100 | Six results in order at ₹45, ₹49, ₹55, ₹60, ₹75 and ₹89 |
+| Sort the full catalogue by price | 15 products, from ₹45 to ₹599 |
+| Join products to categories | All 15 products matched a category |
+| Count with a left join | Three products in each stocked category and zero in Campus Merch |
+| Update and verify the notebook image | Exactly one row changed to `notebook.jpg` |
+
+[Manual insert screenshot](screenshots/assignment-7-manual-insert.jpg) ·
+[Product count screenshot](screenshots/assignment-7-counts.jpg) ·
+[36-second catalogue demo](database/assignment-7-demo.mp4)
+
 ## Test scenarios
 
 1. Type in Home search and check the search preview and Clear button.
